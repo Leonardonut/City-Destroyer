@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Godtown</title>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" hidden>
+      <div class="row head"><b id="hud-city"></b> <span id="hud-theme" class="dim"></span><button id="btn-fold" title="Fold or unfold the panel">&ndash;</button></div>
+      <div class="row dim small" id="hud-sub">seed <span id="hud-seed"></span> &middot; <span id="hud-cam"></span> &middot; <span id="hud-fps"></span> fps</div>
+      <div class="row" id="hud-clock"></div>
+      <div class="row" id="time-ctl">
+        <button data-speed="0">Pause</button>
+        <button data-speed="1">1x</button>
+        <button data-speed="3">3x</button>
+        <button data-speed="10">10x</button>
+        <button data-speed="2880" title="Fast-forward growth (T)">Timelapse</button>
+      </div>
+      <div id="hud-more">
+        <div class="row dim small" id="hud-pop"></div>
+        <div class="row dim small" id="hud-stats"></div>
+        <div class="row" id="legend"></div>
+        <div class="row checks">
+          <label><input type="checkbox" id="chk-roads" checked /> Roads</label>
+          <label><input type="checkbox" id="chk-lots" /> Districts</label>
+          <label title="Skip the night: the clock fast-forwards through it and the sky stays bright"><input type="checkbox" id="chk-day" /> Day only</label>
+        </div>
+        <div class="row buttons">
+          <button id="btn-cam" title="Switch between the orbit and free cameras (C)">Camera</button>
+          <button id="btn-look" title="Capture the mouse and fly with W/A/S/D (Tab); Esc lets go">Mouse look</button>
+          <button id="btn-new">New game</button>
+        </div>
+        <div class="row small" id="look-ctl">
+          <label>Mouse sensitivity <input type="range" id="rng-sens" min="0.2" max="3" step="0.1" value="1" /> <span id="sens-val">1.0</span></label>
+        </div>
+        <details class="small" id="hud-controls"><summary>Controls</summary><div class="dim" id="hud-help"></div></details>
+      </div>
+    </div>
+
+    <div id="crosshair" hidden></div>
+
+    <form id="menu">
+      <h1>Godtown</h1>
+      <label>Theme <select id="menu-theme"></select></label>
+      <p id="menu-desc" class="dim"></p>
+      <label>Seed <input id="menu-seed" autocomplete="off" /></label>
+      <div class="row">
+        <button type="button" id="menu-rand">Random seed</button>
+        <button type="submit">Generate</button>
+      </div>
+      <button type="button" id="menu-gallery" title="See every building design of the chosen theme side by side">Building gallery</button>
+    </form>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
